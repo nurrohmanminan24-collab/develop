@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TEKA-TEKI</title>
+  <style>
+    :root{font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;}
+    body{background: linear-gradient(135deg,#f6f8ff,#eef6f2);min-height:100vh;display:flex;align-items:center;justify-content:center;margin:0;padding:20px}
+    .card{background:#fff;border-radius:12px;box-shadow:0 8px 24px rgba(2,6,23,0.12);max-width:560px;width:100%;padding:28px}
+    h1{margin:0 0 12px;font-size:28px;text-align:center;letter-spacing:1px}
+    p.question{font-size:18px;line-height:1.5;background:#f8fafc;padding:14px;border-radius:8px;border:1px solid #eef2f7}
+    .input-row{display:flex;gap:10px;margin-top:16px}
+    input[type="text"]{flex:1;padding:10px 12px;border-radius:8px;border:1px solid #dfe7ef;font-size:16px}
+    button{padding:10px 14px;border-radius:8px;border:0;background:#2563eb;color:#fff;font-weight:600;cursor:pointer}
+    .feedback{margin-top:14px;font-size:16px;min-height:22px}
+    .success{color:green}
+    .error{color:#cc0000}
+    small.hint{display:block;margin-top:8px;color:#6b7280}
+  </style>
+</head>
+<body>
+  <div class="card" role="main">
+    <h1>TEKA-TEKI</h1>
+
+    <p class="question">"Aku adalah seekor hewan. Jumlah kakiku ada empat buah. Aku memiliki ekor. Aku juga memiliki belalai. Siapakah aku?"</p>
+
+    <label for="answer" class="sr-only">Jawaban</label>
+    <div class="input-row">
+      <input id="answer" type="text" placeholder="Ketik jawabanmu di sini" aria-label="Jawaban teka-teki" />
+      <button id="checkBtn" type="button">Jawab</button>
+    </div>
+
+    <div id="feedback" class="feedback" aria-live="polite"></div>
+    <small class="hint">Catatan: Jawaban yang diterima: "Gajah" (tidak sensitif huruf besar/kecil).</small>
+  </div>
+
+  <script>
+    (function(){
+      const correct = 'gajah';
+      const input = document.getElementById('answer');
+      const btn = document.getElementById('checkBtn');
+      const feedback = document.getElementById('feedback');
+
+      function clean(s){
+        if(!s) return '';
+        return s.toString().trim().toLowerCase();
+      }
+
+      function showMessage(msg, ok){
+        feedback.textContent = msg;
+        feedback.classList.toggle('success', !!ok);
+        feedback.classList.toggle('error', !ok);
+      }
+
+      btn.addEventListener('click', ()=>{
+        const val = clean(input.value);
+        if(val === correct){
+          showMessage('Jawaban Anda benar, hebat', true);
+        } else {
+          showMessage('Jawaban Anda salah, silahkan coba lagi.', false);
+        }
+      });
+
+      // Allow Enter key to submit
+      input.addEventListener('keydown', (e)=>{
+        if(e.key === 'Enter'){
+          e.preventDefault();
+          btn.click();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
